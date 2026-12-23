@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>EuroMed Directory — Samah Hussien</title>
+<meta name="description" content="A searchable directory of 67 European medical, pharmaceutical, biotech and research organisations across 18 countries, checked against official sources on 2026-12-23, with documented and potential Industrial PhD routes clearly distinguished. Curated by Samah Hussien.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef4f0; --surface:#ffffff; --surface-2:#e3efe7; --ink:#12291f; --muted:#4c6558;
+  --line:#c9dcd0; --primary:#0e6b47; --primary-ink:#ffffff; --deep:#0a3527;
+  --accent:#b7791f; --chip:#e3efe7; --chip-ink:#0a4a32; --danger:#b3261e;
+  --shadow:0 10px 30px rgba(10,53,39,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1712; --surface:#12241b; --surface-2:#183024; --ink:#e6f2ea; --muted:#a7c2b2;
+    --line:#274636; --primary:#2ea36f; --primary-ink:#06130d; --deep:#081f16;
+    --accent:#e0a83e; --chip:#183024; --chip-ink:#9fd8bb; --danger:#ff8a80;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--primary)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+.hero{background:var(--deep);color:#eaf5ee;margin:0 -16px;padding:34px 20px 26px;border-radius:0 0 22px 22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -60px -110px auto;width:300px;height:300px;border:1.5px solid rgba(159,216,187,.35);border-radius:50%;box-shadow:0 0 0 34px rgba(159,216,187,.07),0 0 0 72px rgba(159,216,187,.05);pointer-events:none}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fd8bb;margin:0 0 8px}
+.hero h1{font-family:"IBM Plex Serif",serif;font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:0 0 10px;font-weight:600;max-width:16ch}
+.hero p.lede{margin:0;max-width:62ch;color:#cfe6d8}
+.hero .byline{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:#cfe6d8;position:relative;z-index:1}
+.hero .byline strong{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(159,216,187,.5);border-radius:999px;padding:4px 11px;font-size:12.5px;color:#dff2e6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(159,216,187,.28);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:"IBM Plex Serif",serif;font-size:26px;line-height:1.1;color:#fff}
+.stat span{font-size:12.5px;color:#b9d9c6}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 0 10px}
+/* Closed, only the slim toggle bar sticks. Open, the whole Search-to-Industrial-PhD
+   panel flows with the page instead of standing over the company names. */
+.controls:has(.controls-panel:not([hidden])){position:static}
+.controls-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.filters-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:0;border-radius:16px;background:transparent;cursor:pointer;text-align:left;color:var(--ink)}
+.filters-toggle:hover{background:var(--surface-2)}
+.filters-toggle[aria-expanded="true"]{border-radius:16px 16px 0 0}
+.filters-toggle-main{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.filters-toggle-icon{flex:none;color:var(--primary)}
+.filters-toggle-text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.filters-toggle-text strong{font-size:20px;font-weight:700;line-height:1.2}
+.filters-toggle-hint{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.active-badge{flex:none;background:var(--primary);color:var(--primary-ink);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.filters-chevron{flex:none;color:var(--muted);transition:transform .18s}
+.filters-toggle[aria-expanded="true"] .filters-chevron{transform:rotate(180deg)}
+.controls-panel{padding:14px;border-top:1px solid var(--line)}
+@media(max-width:560px){.filters-toggle-hint{display:none}}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-box{flex:1 1 260px;position:relative}
+.search-box .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box .search-chevron{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-box:has(input[aria-expanded="true"]) .search-chevron{transform:translateY(-50%) rotate(180deg)}
+input[type="search"],select,input[type="text"],input[type="email"],input[type="url"],textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.search-box input{padding-left:38px;padding-right:38px}
+.search-suggestions{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;margin:0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:min(330px,52vh);overflow-y:auto;overscroll-behavior:contain}
+.search-suggestions .suggestion{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:46px;padding:8px 11px;border-radius:8px;cursor:pointer}
+.search-suggestions .suggestion:hover,.search-suggestions .suggestion.active{background:var(--surface-2)}
+.search-suggestions .s-name{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.search-suggestions .s-meta{color:var(--muted);font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}
+.search-suggestions mark{background:var(--chip);color:inherit;border-radius:3px;padding:0 1px}
+.search-suggestions .s-empty{padding:11px;color:var(--muted);font-size:13.5px}
+textarea{min-height:0;resize:vertical}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media(max-width:760px){.filters{grid-template-columns:1fr}}
+.filters label,.field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.toggle-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.phd-toggle{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600;font-size:14px;background:var(--surface)}
+.phd-toggle input{width:19px;height:19px;accent-color:var(--primary);margin:0}
+.phd-toggle:has(input:checked){background:var(--chip);border-color:var(--primary);color:var(--chip-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.btn.small{min-height:38px;padding:6px 12px;font-size:13px}
+.view-toggle{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:auto}
+.view-toggle button{min-height:44px;padding:8px 16px;border:0;background:var(--surface);cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+.view-toggle button[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink)}
+@media(max-width:720px){.view-toggle{display:none}}
+.results-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 2px 10px;color:var(--muted);font-size:14px;scroll-margin-top:92px}
+.results-line strong{color:var(--ink)}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:auto;max-height:72vh;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:880px;font-size:14px}
+thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:0;border-bottom:1px solid var(--line);z-index:2}
+thead th button{display:flex;align-items:center;gap:5px;width:100%;min-height:44px;padding:10px 14px;cursor:pointer;background:transparent;border:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;text-align:left}
+thead th.plain{padding:10px 14px}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface-2)}
+.co-name{font-weight:600}
+.co-sub{color:var(--muted);font-size:13px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;word-break:break-all}
+.chip{display:inline-block;background:var(--chip);color:var(--chip-ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.phd{background:var(--primary);color:var(--primary-ink)}
+.chip.phd-potential{background:transparent;border:1px solid var(--primary);color:var(--chip-ink)}
+.chip.warn{background:transparent;border:1.5px solid var(--accent);color:var(--ink);font-weight:700}
+.chip.src{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+@media(max-width:380px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:16.5px;line-height:1.3}
+.card .meta{color:var(--muted);font-size:13.5px}
+.card .focus{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px}
+.card .foot{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:36px 20px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--ink);margin:0 0 6px}
+[hidden]{display:none!important}
+@media(max-width:720px){#table-view{display:none!important}#cards-view{display:grid!important}}
+section.block{margin-top:34px}
+section.block>h2{font-family:"IBM Plex Serif",serif;font-size:24px;margin:0 0 6px;font-weight:600}
+section.block>p.intro{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid-2{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-size:16px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,170px) 1fr 34px;gap:10px;align-items:center;width:100%;min-height:38px;padding:4px 6px;border:0;background:transparent;cursor:pointer;text-align:left;border-radius:8px;font-size:13.5px;color:var(--ink)}
+.bar-row:hover{background:var(--surface-2)}
+.bar-track{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--primary);border-radius:999px}
+.bar-row .n{font-family:"IBM Plex Mono",monospace;text-align:right;color:var(--muted)}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.link-list li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.link-list .t{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600}
+.link-list p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.link-list a.open{display:inline-flex;align-items:center;min-height:36px;font-weight:600;white-space:nowrap}
+.note-list{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--muted);font-size:14px}
+.note-list strong{color:var(--ink)}
+.feedback{font-size:13.5px;margin-top:10px;min-height:20px}
+.feedback.err{color:var(--danger)}
+.feedback.ok{color:var(--primary)}
+.actions-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;padding:0;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(4,24,16,.55)}
+.dialog-body{padding:22px}
+.dialog-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.dialog-head h2{margin:0;font-family:"IBM Plex Serif",serif;font-size:22px;line-height:1.25}
+.dl{display:grid;grid-template-columns:150px 1fr;gap:9px 14px;font-size:14px;margin:0}
+.dl dt{color:var(--muted);font-weight:600}
+.dl dd{margin:0;word-break:break-word}
+@media(max-width:520px){.dl{grid-template-columns:1fr}.dl dt{margin-top:6px}}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.field.wide{grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);background:var(--deep);color:#eaf5ee;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">European life-science organisations</p>
+    <h1>EuroMed Directory</h1>
+    <p class="lede">A searchable directory of European medical, pharmaceutical, biotech and research organisations — with public contact routes, source links, and a flag for Industrial PhD pathways.</p>
+    <div class="byline">
+      <span>Curated by <strong>Samah Hussien</strong> · medicinal &amp; natural products chemistry</span>
+      <span class="pill">Last checked 2026-12-23</span>
+    </div>
+    <div class="stats" aria-label="Directory summary">
+      <div class="stat"><b id="stat-total">67</b><span>organisations</span></div>
+      <div class="stat"><b id="stat-countries">18</b><span>countries</span></div>
+      <div class="stat"><b id="stat-phd">–</b><span>Industrial PhD routes (documented + potential)</span></div>
+      <div class="stat"><b id="stat-sectors">–</b><span>sectors</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="controls-card">
+      <button type="button" class="filters-toggle" id="btn-filters-toggle" aria-expanded="false" aria-controls="filters-panel">
+        <span class="filters-toggle-main">
+          <svg class="filters-toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          <span class="filters-toggle-text">
+            <strong>Search &amp; filters</strong>
+            <span class="filters-toggle-hint">Search, country, sector, inbox type, Industrial PhD</span>
+          </span>
+        </span>
+        <span class="active-badge" id="filters-active" hidden></span>
+        <svg class="filters-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="controls-panel" id="filters-panel" hidden>
+        <div class="search-row">
+          <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+            <label class="sr-only" for="search">Search organisations</label>
+            <input type="text" id="search" placeholder="Search name, city, sector, product, email…" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-suggestions" aria-autocomplete="list">
+            <svg class="search-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            <ul class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Organisation suggestions" hidden></ul>
+          </div>
+          <button type="button" class="btn" id="btn-add">+ Add organisation</button>
+          <button type="button" class="btn primary" id="btn-export">Export CSV</button>
+        </div>
+        <div class="filters">
+          <div><label for="f-country">Country</label><select id="f-country"><option value="">All countries</option></select></div>
+          <div><label for="f-sector">Sector</label><select id="f-sector"><option value="">All sectors</option></select></div>
+          <div><label for="f-emailtype">Inbox type</label><select id="f-emailtype"><option value="">All inbox types</option></select></div>
+        </div>
+        <div class="toggle-row">
+          <label class="phd-toggle"><input type="checkbox" id="f-phd"> Industrial PhD only</label>
+          <button type="button" class="btn small" id="btn-reset">Reset filters</button>
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button type="button" id="view-table-btn" aria-pressed="true">Table</button>
+            <button type="button" id="view-cards-btn" aria-pressed="false">Cards</button>
+          </div>
+          <button type="button" class="btn small primary" id="btn-show-results">Show results</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="results-line"><span id="results-count" role="status"></span><span>Checked against official sources on 2026-12-23 · unconfirmed records are labelled.</span></p>
+
+  <main>
+    <div id="table-view" class="table-wrap" tabindex="0" aria-label="Directory table">
+      <table>
+        <thead><tr>
+          <th><button type="button" data-sort="name">Organisation <span aria-hidden="true">↕</span></button></th>
+          <th><button type="button" data-sort="country">Country <span aria-hidden="true">↕</span></button></th>
+          <th><button type="button" data-sort="sector">Sector <span aria-hidden="true">↕</span></button></th>
+          <th class="plain">Public email</th>
+          <th class="plain">Industrial PhD</th>
+          <th class="plain"><span class="sr-only">Actions</span></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div id="cards-view" class="cards" hidden></div>
+    <div id="empty" class="empty" hidden>
+      <h3>No organisations match</h3>
+      <p>Try a shorter search, or clear the filters to see the full directory.</p>
+      <button type="button" class="btn" id="btn-empty-reset">Clear filters</button>
+    </div>
+  </main>
+
+  <section class="block" aria-labelledby="h-analytics">
+    <h2 id="h-analytics">Directory at a glance</h2>
+    <p class="intro">Counts update with the data. Select a country or sector bar to filter the directory.</p>
+    <div class="grid-2">
+      <div class="panel"><h3>Organisations by country</h3><div id="chart-countries"></div></div>
+      <div class="panel"><h3>Organisations by sector</h3><div id="chart-sectors"></div></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-phd">
+    <h2 id="h-phd">Industrial PhD routes</h2>
+    <p class="intro">Official portals for funded industrial doctorates and industry–university research positions across Europe.</p>
+    <ul class="link-list">
+      <li><div class="t"><span>EURAXESS — Jobs &amp; Funding</span><a class="open" href="https://euraxess.ec.europa.eu/jobs/search" target="_blank" rel="noopener noreferrer">Open →</a></div>
+      <p>The European Commission portal for funded PhD, postdoc and industry-linked research openings.</p></li>
+      <li><div class="t"><span>Marie Skłodowska-Curie Doctoral Networks</span><a class="open" href="https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks" target="_blank" rel="noopener noreferrer">Open →</a></div>
+      <p>Horizon Europe joint doctoral programmes between universities, companies and research institutes, including Industrial Doctorates.</p></li>
+      <li><div class="t"><span>CIFRE — France (ANRT)</span><a class="open" href="https://www.anrt.asso.fr" target="_blank" rel="noopener noreferrer">Open →</a></div>
+      <p>France's industrial PhD contract: a three-year company salary split between an industrial R&amp;D team and a public academic lab.</p></li>
+      <li><div class="t"><span>Industrial PhD — Denmark (DTU / Innovation Fund Denmark)</span><a class="open" href="https://www.dtu.dk/english/education/phd/intro/industrial-phd" target="_blank" rel="noopener noreferrer">Open →</a></div>
+      <p>Denmark's ErhvervsPhD programme, co-funded with pharma and medtech hosts.</p></li>
+      <li><div class="t"><span>Campus France — PhD Offers</span><a class="open" href="https://doctorat.campusfrance.org/en/phd/offers" target="_blank" rel="noopener noreferrer">Open →</a></div>
+      <p>French doctoral subjects, including CIFRE industry–academia partnerships in life sciences.</p></li>
+      <li><div class="t"><span>EUDAMED — EU medical device database</span><a class="open" href="https://health.ec.europa.eu/medical-devices-eudamed_en" target="_blank" rel="noopener noreferrer">Open →</a></div>
+      <p>The European Commission database of registered medical device manufacturers and economic operators.</p></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-import">
+    <h2 id="h-import">Import &amp; backup</h2>
+    <p class="intro">Bring your own list from EUDAMED or an industry directory. Imports are validated row by row, duplicates are skipped, and changes last for this session only — export a CSV or JSON backup to keep them.</p>
+    <div class="panel">
+      <div class="field">
+        <label for="import-file">CSV or JSON file (max 1 MB, 500 rows)</label>
+        <input type="file" id="import-file" accept=".csv,.json,.txt" style="min-height:44px;padding:8px 0">
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="import-paste">Or paste CSV / JSON</label>
+        <textarea id="import-paste" rows="5" class="mono" placeholder="name,country,city,sector,email,emailType,industrialPhd,phdProgram,website"></textarea>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn primary" id="btn-import">Import records</button>
+        <button type="button" class="btn" id="btn-template">CSV template</button>
+        <button type="button" class="btn" id="btn-backup">Backup JSON</button>
+        <button type="button" class="btn" id="btn-reset-data" style="margin-left:auto">Reset to original 67</button>
+      </div>
+      <p class="feedback" id="import-feedback" role="status"></p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-about">
+    <h2 id="h-about">About this data</h2>
+    <div class="panel">
+      <ul class="note-list">
+        <li><strong>67 organisations, 18 countries — last checked 2026-12-23</strong> against official sources only (organisation imprints, contact and careers pages, and official programme pages). Counts on this page are computed from the data itself, so they stay correct after imports.</li>
+        <li><strong>Classification:</strong> 15 records were <strong>confirmed</strong> as listed, 48 were <strong>corrected</strong> (names, sectors, emails, phones, addresses, entities and source links), and 4 remain <strong>unconfirmed</strong> — Elekta, VTT, Recordati and Almirall. Unconfirmed records carry an “Unconfirmed” label, their unverified contact details have been removed, and they must not be treated as confirmed.</li>
+        <li><strong>“Public source listed”</strong> means the record carries a link to an official public page (imprint, contact page or programme page). It is a pointer for checking, not a guarantee — confirm on the source before relying on an address.</li>
+        <li><strong>Role-based inboxes only.</strong> Named individuals' personal email addresses and unconfirmed addresses were removed; where no public role inbox exists, the record points to the organisation's website instead.</li>
+        <li><strong>Responsible outreach.</strong> There is deliberately no bulk-email or BCC tool here. Write one-to-one, to the inbox that matches your purpose, and follow each organisation's stated contact route.</li>
+        <li><strong>Industrial PhD routes:</strong> 7 are <strong>documented</strong> (a programme, hosted doctorates, or a doctoral-network/CASE partnership evidenced officially) and 7 are <strong>potential only</strong> (a plausible route with no documented programme at that organisation) — the label on each record says which. Unsupported flags for SINTEF and TNO were removed. Openings change — check the portals above.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>EuroMed Directory · curated by Samah Hussien</span>
+    <span>Official source per record · last checked 2026-12-23</span>
+  </footer>
+</div>
+
+<dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-body" id="detail-content"></div></dialog>
+
+<dialog id="add-dialog" aria-labelledby="add-title">
+  <form class="dialog-body" id="add-form" novalidate>
+    <div class="dialog-head">
+      <h2 id="add-title">Add organisation</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field wide"><label for="a-name">Name *</label><input type="text" id="a-name" required maxlength="160"></div>
+      <div class="field"><label for="a-country">Country *</label><input type="text" id="a-country" required maxlength="80"></div>
+      <div class="field"><label for="a-city">City</label><input type="text" id="a-city" maxlength="80"></div>
+      <div class="field"><label for="a-sector">Sector</label><input type="text" id="a-sector" maxlength="80" placeholder="e.g. Pharma &amp; Biopharma"></div>
+      <div class="field"><label for="a-email">Public email</label><input type="email" id="a-email" maxlength="160" placeholder="info@company.eu"></div>
+      <div class="field"><label for="a-website">Website</label><input type="url" id="a-website" maxlength="300" placeholder="https://www.company.com"></div>
+      <div class="field"><label for="a-source">Source URL</label><input type="url" id="a-source" maxlength="300" placeholder="Public page the details came from"></div>
+      <div class="field wide"><label for="a-products">Focus / key products</label><input type="text" id="a-products" maxlength="300"></div>
+      <div class="field wide"><label class="phd-toggle"><input type="checkbox" id="a-phd"> Industrial PhD pathway</label></div>
+    </div>
+    <p class="feedback err" id="add-feedback" role="alert"></p>
+    <div class="actions-row" style="justify-content:flex-end">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Add to directory</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* EuroMed Directory — 67 organisations across 18 countries.
+   Contact addresses are public, role-based inboxes with a listed public source.
+   Named individuals' personal addresses are intentionally not included. */
+const DEFAULT_COMPANIES = [
+ {
+  "id": "de-siemens-healthineers",
+  "name": "Siemens Healthineers AG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Forchheim",
+  "sector": "Imaging & Diagnostics",
+  "type": "Public Corporation",
+  "email": "contact@siemens-healthineers.com",
+  "emailType": "General",
+  "altEmail": "eshq.team@siemens-healthineers.com",
+  "altEmailType": "Value Partnerships HQ team",
+  "phone": "+49 69 797 6602",
+  "website": "https://www.siemens-healthineers.com",
+  "address": "Siemensstr. 3, 91301 Forchheim, Germany",
+  "products": "MRI, CT, X-ray, ultrasound, laboratory diagnostics, Varian radiation oncology, digital health",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.siemens-healthineers.com/il/corporate-info",
+  "status": "Not contacted",
+  "notes": "Headquarters address in Forchheim; registered office is Munich. Phone shown is the international Contact Center; HQ switchboard +49 9191 18-0."
+ },
+ {
+  "id": "de-bbraun",
+  "name": "B. Braun SE",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Melsungen",
+  "sector": "Hospital Equipment",
+  "type": "Private Corporation",
+  "email": "info@bbraun.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 5661 71-0",
+  "website": "https://www.bbraun.com",
+  "address": "Carl-Braun-Straße 1, 34212 Melsungen, Germany",
+  "products": "Infusion therapy, surgical instruments (Aesculap), anesthesia, wound care, dialysis",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.bbraun.com/en/imprint.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-draeger",
+  "name": "Drägerwerk AG & Co. KGaA",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Lübeck",
+  "sector": "Hospital Equipment",
+  "type": "Public Corporation",
+  "email": "info@draeger.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 451 882 0",
+  "website": "https://www.draeger.com",
+  "address": "Moislinger Allee 53–55, 23558 Lübeck, Germany",
+  "products": "Anesthesia workstations, ventilators, patient monitoring, neonatal warming therapy, safety tech",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.draeger.com/en_neeur/Provider-Identification",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-fmc",
+  "name": "Fresenius Medical Care AG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Bad Homburg",
+  "sector": "Medical Devices",
+  "type": "Public Corporation",
+  "email": "ir@freseniusmedicalcare.com",
+  "emailType": "Investor Relations",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 6172 609 0",
+  "website": "https://freseniusmedicalcare.com",
+  "address": "Else-Kröner-Straße 1, 61352 Bad Homburg v.d. Höhe, Germany",
+  "products": "Hemodialysis machines, dialyzers, peritoneal dialysis solutions, renal care systems",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://freseniusmedicalcare.com/en/investors/ircontacts/",
+  "status": "Not contacted",
+  "notes": "Headquarters in Bad Homburg v.d. Höhe; registered office is Hof (Saale)."
+ },
+ {
+  "id": "de-fresenius-kabi",
+  "name": "Fresenius Kabi AG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Bad Homburg",
+  "sector": "Pharma & Biopharma",
+  "type": "Corporate Division",
+  "email": "communication@fresenius-kabi.com",
+  "emailType": "Corporate Comms",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 6172 686 0",
+  "website": "https://www.fresenius-kabi.com",
+  "address": "Else-Kröner-Straße 1, 61352 Bad Homburg, Germany",
+  "products": "IV generic drugs, biosimilars, clinical nutrition, infusion pumps, transfusion technology",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.fresenius-kabi.com/imprint",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-zeiss-meditec",
+  "name": "Carl Zeiss Meditec AG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Jena",
+  "sector": "Ophthalmology & Microsurgery",
+  "type": "Public Corporation",
+  "email": "investors.med@zeiss.com",
+  "emailType": "Investor Relations",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 3641 220 0",
+  "website": "https://www.zeiss.com/meditec",
+  "address": "Göschwitzer Straße 51–52, 07745 Jena, Germany",
+  "products": "Ophthalmic diagnostics, intraocular lenses, laser eye surgery, microsurgery microscopes",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.zeiss.com/meditec-ag/en/legal-information/publisher.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-biontech",
+  "name": "BioNTech SE",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Mainz",
+  "sector": "Biotech & Vaccines",
+  "type": "Public Corporation",
+  "email": "service@biontech.de",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 6131 9084 0",
+  "website": "https://www.biontech.com",
+  "address": "An der Goldgrube 12, 55131 Mainz, Germany",
+  "products": "mRNA vaccines, cancer immunotherapies, targeted oncology therapies, cell therapies",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.biontech.com/int/en/home/imprint.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-qiagen",
+  "name": "QIAGEN GmbH",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Hilden",
+  "sector": "Molecular Diagnostics & Life Sciences",
+  "type": "Operating subsidiary (QIAGEN N.V. parent)",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 2103 29-0",
+  "website": "https://www.qiagen.com",
+  "address": "Qiagen Strasse 1, 40724 Hilden, Germany",
+  "products": "Sample-to-insight molecular diagnostics, PCR/qPCR assays, DNA/RNA extraction, bioinformatics",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.qiagen.com/-/media/project/qiagen/qiagen-home/service-and-support/quality-and-safety-data/quality-assurance/qpro-11108-ehs-leaflet-for-customers-0725.pdf",
+  "status": "Not contacted",
+  "notes": "German operating company in Hilden. The listed parent is QIAGEN N.V. (Venlo, Netherlands); its investor-relations inbox is not listed here as a GmbH contact."
+ },
+ {
+  "id": "de-hartmann",
+  "name": "PAUL HARTMANN AG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Heidenheim",
+  "sector": "Wound Care, Incontinence & Infection Management",
+  "type": "Public Corporation",
+  "email": "info@hartmann.info",
+  "emailType": "General",
+  "altEmail": "presse@hartmann.info",
+  "altEmailType": "Press",
+  "phone": "+49 7321 36 0",
+  "website": "https://corporate.hartmann.info",
+  "address": "Paul-Hartmann-Straße 12, 89522 Heidenheim, Germany",
+  "products": "Wound management, disinfection, incontinence care, surgical drape packs, medical consumables",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://corporate.hartmann.info/en/contact",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-sartorius",
+  "name": "Sartorius AG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Göttingen",
+  "sector": "Lab & Bioprocessing",
+  "type": "Public Corporation",
+  "email": "info@sartorius.com",
+  "emailType": "General",
+  "altEmail": "dataprotection@sartorius.com",
+  "altEmailType": "Data Protection Officer only",
+  "phone": "+49 551 3080",
+  "website": "https://www.sartorius.com",
+  "address": "Otto-Brenner-Str. 20, 37079 Göttingen, Germany",
+  "products": "Single-use bioreactors, filtration, bioprocessing equipment, lab balances, pipettes",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.sartorius.com/en/imprint",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-eppendorf",
+  "name": "Eppendorf SE",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Hamburg",
+  "sector": "Lab & Bioprocessing",
+  "type": "Private Corporation",
+  "email": "eppendorf@eppendorf.de",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 40 53 801 0",
+  "website": "https://www.eppendorf.com",
+  "address": "Barkhausenweg 1, 22339 Hamburg, Germany",
+  "products": "Liquid handling pipettes, centrifuges, PCR cyclers, ULT freezers, bioprocess systems",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.eppendorf.com/de-en/company-careers/legal/imprint/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-stada",
+  "name": "STADA Arzneimittel AG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Bad Vilbel",
+  "sector": "Pharma & Biopharma",
+  "type": "Private Corporation",
+  "email": "info@stada.de",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 6101 603 0",
+  "website": "https://www.stada.com",
+  "address": "Stadastraße 2–18, 61118 Bad Vilbel, Germany",
+  "products": "Generic pharmaceuticals, consumer healthcare OTC products, specialty pharma, biosimilars",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.stada.com/imprint",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-karl-storz",
+  "name": "KARL STORZ SE & Co. KG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Tuttlingen",
+  "sector": "Surgical & Endoscopy",
+  "type": "Private Manufacturer",
+  "email": "info@karlstorz.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 7461 708 0",
+  "website": "https://www.karlstorz.com",
+  "address": "Dr.-Karl-Storz-Straße 34, 78532 Tuttlingen, Germany",
+  "products": "Rigid & flexible endoscopes, surgical instruments, OR1 integrated operating room systems",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.karlstorz.com/de/en/imprint.htm",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-ottobock",
+  "name": "Ottobock SE & Co. KGaA",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Duderstadt",
+  "sector": "Prosthetics & Neuro-Orthotics",
+  "type": "Public Manufacturer",
+  "email": "info@ottobock.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 5527 848 0",
+  "website": "https://www.ottobock.com",
+  "address": "Max-Näder-Straße 15, 37115 Duderstadt, Germany",
+  "products": "Prosthetics, bionic knees & hands, orthotics, wheelchairs, exoskeletons, neuro-mobility",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://corporate.ottobock.com/en/imprint",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-boehringer",
+  "name": "Boehringer Ingelheim International GmbH",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Ingelheim am Rhein",
+  "sector": "Pharma & Biopharma",
+  "type": "Private Corporation",
+  "email": "",
+  "emailType": "",
+  "altEmail": "press@boehringer-ingelheim.com",
+  "altEmailType": "Media / press only",
+  "phone": "+49 6132 77 0",
+  "website": "https://www.boehringer-ingelheim.com",
+  "address": "Binger Strasse 173, 55216 Ingelheim am Rhein, Germany",
+  "products": "Prescription pharmaceuticals, biologics CDMO (BioXcellence), animal health",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.boehringer-ingelheim.com/contact-us",
+  "status": "Not contacted",
+  "notes": "No general public email is published; general enquiries go through the official contact form. The alternate address is for media only."
+ },
+ {
+  "id": "ch-roche",
+  "name": "F. Hoffmann-La Roche Ltd",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Basel",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "media.relations@roche.com",
+  "emailType": "Media / PR",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+41 61 688 11 11",
+  "website": "https://www.roche.com",
+  "address": "Grenzacherstrasse 124, 4070 Basel, Switzerland",
+  "products": "Oncology & immunology biologics, in vitro diagnostics, molecular testing, diabetes care",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.roche.com/contact/media-contacts",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "ch-novartis",
+  "name": "Novartis International AG",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Basel",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "media.relations@novartis.com",
+  "emailType": "Media / PR",
+  "altEmail": "share.registry@novartis.com",
+  "altEmailType": "Share Registry",
+  "phone": "+41 61 324 11 11",
+  "website": "https://www.novartis.com",
+  "address": "Fabrikstrasse 18, 4056 Basel, Switzerland",
+  "products": "Innovative medicines, radioligand therapy, gene & cell therapies, cardiovascular, oncology",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.novartis.com/contacts/investor-contacts",
+  "status": "Not contacted",
+  "notes": "Address shown is the Share Registry / Novartis Campus address; general postal address is P.O. Box, CH-4002 Basel."
+ },
+ {
+  "id": "ch-straumann",
+  "name": "Straumann Holding AG",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Basel",
+  "sector": "Dental & Oral Care",
+  "type": "Public Manufacturer",
+  "email": "info@straumann.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+41 61 965 11 11",
+  "website": "https://www.straumann.com",
+  "address": "Peter Merian-Weg 12, 4002 Basel, Switzerland",
+  "products": "Dental implants, prosthetics, clear aligners, digital dentistry CAD/CAM, biomaterials",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.straumann.com/group/en/home/investors/corporate-governance/group-structure.html",
+  "status": "Not contacted",
+  "notes": "Listed ultimate parent. Operating HQ company: Institut Straumann AG, Peter Merian-Weg 12, Basel."
+ },
+ {
+  "id": "ch-sonova",
+  "name": "Sonova Holding AG",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Stäfa",
+  "sector": "Hearing & Audiology",
+  "type": "Public Manufacturer",
+  "email": "info@sonova.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+41 58 928 33 33",
+  "website": "https://www.sonova.com",
+  "address": "Laubisrütistrasse 28, 8712 Stäfa, Switzerland",
+  "products": "Hearing aids (Phonak, Unitron), cochlear implants (Advanced Bionics), audiological care",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.sonova.com/contact/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "ch-lonza",
+  "name": "Lonza Group Ltd",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Basel",
+  "sector": "CDMO / Contract Mfg",
+  "type": "Public CDMO",
+  "email": "media@lonza.com",
+  "emailType": "Media / PR",
+  "altEmail": "investor.relations@lonza.com",
+  "altEmailType": "Investor Relations",
+  "phone": "+41 61 316 81 11",
+  "website": "https://www.lonza.com",
+  "address": "Muenchensteinerstrasse 38, 4002 Basel, Switzerland",
+  "products": "Biologics, small molecules, cell & gene therapy CDMO",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.lonza.com/annualreport/2025/service-pages/contact-us",
+  "status": "Not contacted",
+  "notes": "Capsules & Health Ingredients (Capsugel) was agreed for divestment in March 2026 and is no longer listed as a current core product."
+ },
+ {
+  "id": "ch-tecan",
+  "name": "Tecan Group Ltd",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Männedorf",
+  "sector": "Lab & Bioprocessing",
+  "type": "Public Manufacturer",
+  "email": "info@tecan.com",
+  "emailType": "General",
+  "altEmail": "investor@tecan.com",
+  "altEmailType": "",
+  "phone": "+41 44 922 88 88",
+  "website": "https://www.tecan.com",
+  "address": "Seestrasse 103, 8708 Männedorf, Switzerland",
+  "products": "Automated liquid handling robots, microplate readers, OEM IVD instruments & consumables",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.tecan.com/contact-us",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "ch-hamilton",
+  "name": "Hamilton Medical AG",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Bonaduz",
+  "sector": "Hospital Equipment",
+  "type": "Private Manufacturer",
+  "email": "info@hamilton-medical.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+41 58 610 10 20",
+  "website": "https://www.hamilton-medical.com",
+  "address": "Via Crusch 8, 7402 Bonaduz, Switzerland",
+  "products": "ICU, transport, and neonatal mechanical ventilators, consumables, respiratory monitoring",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.hamilton-medical.com/Imprint.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "ch-ypsomed",
+  "name": "Ypsomed Holding AG",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Burgdorf",
+  "sector": "Medical Devices",
+  "type": "Public Manufacturer",
+  "email": "info@ypsomed.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+41 34 424 41 11",
+  "website": "https://www.ypsomed.com",
+  "address": "Brunnmattstrasse 6, 3401 Burgdorf, Switzerland",
+  "products": "Autoinjectors, injection pens, patch injectors, self-medication drug delivery systems",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.ypsomed.com/en/investors/shares",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "nl-philips",
+  "name": "Koninklijke Philips N.V. (Royal Philips)",
+  "country": "Netherlands",
+  "code": "NL",
+  "city": "Amsterdam",
+  "sector": "Imaging & Diagnostics",
+  "type": "Public Corporation",
+  "email": "annual.report@philips.com",
+  "emailType": "Annual Report requests",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+31 20 59 77777",
+  "website": "https://www.philips.com/healthcare",
+  "address": "Prinses Irenestraat 59, 1077 WV Amsterdam, Netherlands",
+  "products": "Diagnostic imaging (MRI/CT/ultrasound), image-guided therapy, patient monitoring, sleep & respiratory",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.philips.com/about/news-and-insights/press-release/philips-publishes-its-annual-report-2025",
+  "status": "Not contacted",
+  "notes": "The email shown is for requesting a printed Annual Report copy, not a general investor-relations inbox."
+ },
+ {
+  "id": "se-getinge",
+  "name": "Getinge AB (publ)",
+  "country": "Sweden",
+  "code": "SE",
+  "city": "Gothenburg",
+  "sector": "Acute Care, Life Science & Surgical Workflows",
+  "type": "Public Manufacturer",
+  "email": "info@getinge.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+46 10 335 0000",
+  "website": "https://www.getinge.com",
+  "address": "Lindholmspiren 7, SE-417 56 Gothenburg, Sweden",
+  "products": "Servo ventilators, anesthesia machines, sterile reprocessing, surgical tables, ECMO",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.getinge.com/int/about-us/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "se-molnlycke",
+  "name": "Mölnlycke Health Care AB",
+  "country": "Sweden",
+  "code": "SE",
+  "city": "Gothenburg / Mölndal",
+  "sector": "Wound Care & Surgical Solutions",
+  "type": "Private Manufacturer",
+  "email": "privacy@molnlycke.com",
+  "emailType": "Privacy / DPO",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+46 31 722 30 00",
+  "website": "https://www.molnlycke.com",
+  "address": "Entreprenörsstråket 21, SE-431 53 Mölndal, Sweden (postal: Box 6, SE-431 21 Mölndal)",
+  "products": "Wound dressings (Mepilex), surgical gloves (Biogel), single-use surgical trays & drapes",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.molnlycke.com/corporate/privacy-centre/",
+  "status": "Not contacted",
+  "notes": "Headquarters at GoCo Health Innovation City, Gothenburg; registered/postal address in Mölndal. Email shown is the privacy contact, not a general inbox."
+ },
+ {
+  "id": "se-elekta",
+  "name": "Elekta AB (publ)",
+  "country": "Sweden",
+  "code": "SE",
+  "city": "Stockholm",
+  "sector": "Radiation Oncology & Radiosurgery",
+  "type": "Public Manufacturer",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+46 8 587 254 00",
+  "website": "https://www.elekta.com",
+  "address": "Box 7593, SE-103 93 Stockholm, Sweden (head office: Hagaplan 4, 113 68 Stockholm)",
+  "products": "MR-Linac radiotherapy systems, Leksell Gamma Knife radiosurgery, oncology software",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Unconfirmed",
+  "sourceUrl": "https://www.elekta.com/company/offices/",
+  "status": "Not contacted",
+  "notes": "UNCONFIRMED contact details: previously listed info@ and media@ addresses were not found on official Elekta pages and have been removed. Use the official website contact form."
+ },
+ {
+  "id": "dk-coloplast",
+  "name": "Coloplast A/S",
+  "country": "Denmark",
+  "code": "DK",
+  "city": "Humlebæk",
+  "sector": "Intimate Healthcare",
+  "type": "Public Manufacturer",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+45 4911 1111",
+  "website": "https://www.coloplast.com",
+  "address": "Holtedam 1, DK-3050 Humlebæk, Denmark",
+  "products": "Ostomy care, continence care, advanced wound care, interventional urology, voice & respiratory",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.coloplast.com/investor-relations/contact-investor-relations/",
+  "status": "Not contacted",
+  "notes": "No generic public role inbox is listed; a named executive mailbox was deliberately omitted."
+ },
+ {
+  "id": "dk-novo-nordisk",
+  "name": "Novo Nordisk A/S",
+  "country": "Denmark",
+  "code": "DK",
+  "city": "Bagsværd",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "globalmedia@novonordisk.com",
+  "emailType": "Media / PR",
+  "altEmail": "privacy@novonordisk.com",
+  "altEmailType": "",
+  "phone": "+45 4444 8888",
+  "website": "https://www.novonordisk.com",
+  "address": "Novo Alle 1, 2880 Bagsværd, Denmark",
+  "products": "Diabetes & obesity care (GLP-1, insulins), rare bleeding & endocrine disorders, injection devices",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.novonordisk.com/news-and-media/contact-news-and-media.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "dk-ambu",
+  "name": "Ambu A/S",
+  "country": "Denmark",
+  "code": "DK",
+  "city": "Ballerup",
+  "sector": "Surgical & Endoscopy",
+  "type": "Public Manufacturer",
+  "email": "ambu@ambu.com",
+  "emailType": "General",
+  "altEmail": "salg.dk@ambu.com",
+  "altEmailType": "",
+  "phone": "+45 72 25 20 00",
+  "website": "https://www.ambu.com",
+  "address": "Baltorpbakken 13, DK-2750 Ballerup, Denmark",
+  "products": "Single-use endoscopes (pulmonology, urology, ENT, GI), ECG electrodes, airway management",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.ambu.com/disclaimer",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "gb-smith-nephew",
+  "name": "Smith & Nephew plc",
+  "country": "United Kingdom",
+  "code": "GB",
+  "city": "Watford",
+  "sector": "Orthopaedics, Sports Medicine & Wound Care",
+  "type": "Public Corporation",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+44 1923 477100",
+  "website": "https://www.smith-nephew.com",
+  "address": "Building 5, Croxley Park, Hatters Lane, Watford, Hertfordshire WD18 8YE, United Kingdom",
+  "products": "Orthopedic implants & robotics, sports medicine arthroscopy, advanced wound management",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.smith-nephew.com/en/who-we-are/investors/shareholder-resources",
+  "status": "Not contacted",
+  "notes": "Brand styling is Smith+Nephew. A previously listed investor-relations email could not be confirmed on a current official page and has been removed."
+ },
+ {
+  "id": "gb-astrazeneca",
+  "name": "AstraZeneca PLC",
+  "country": "United Kingdom",
+  "code": "GB",
+  "city": "Cambridge",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "global-mediateam@astrazeneca.com",
+  "emailType": "Media / PR",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+44 1223 344 800",
+  "website": "https://www.astrazeneca.com",
+  "address": "1 Francis Crick Avenue, Cambridge Biomedical Campus, CB2 0AA, UK",
+  "products": "Oncology, cardiovascular/renal/metabolic, respiratory & immunology, rare disease medicines",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.astrazeneca.com/media-centre/contacts.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "gb-gsk",
+  "name": "GSK plc",
+  "country": "United Kingdom",
+  "code": "GB",
+  "city": "London",
+  "sector": "Biotech & Vaccines",
+  "type": "Public Corporation",
+  "email": "corporate.media@gsk.com",
+  "emailType": "Media / PR",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+44 20 8047 5000",
+  "website": "https://www.gsk.com",
+  "address": "79 New Oxford Street, London WC1A 1DG, UK",
+  "products": "Vaccines, HIV & infectious diseases, respiratory & immunology, specialty oncology medicines",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.gsk.com/en-gb/media/media-contacts/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "gb-livanova",
+  "name": "LivaNova PLC",
+  "country": "United Kingdom",
+  "code": "GB",
+  "city": "London",
+  "sector": "Medical Devices",
+  "type": "Public Manufacturer",
+  "email": "InvestorRelations@livanova.com",
+  "emailType": "Investor Relations",
+  "altEmail": "corporate.communications@livanova.com",
+  "altEmailType": "Corporate Communications",
+  "phone": "+1 281-895-2382",
+  "website": "https://www.livanova.com",
+  "address": "20 Eastbourne Terrace, London W2 6LG, UK",
+  "products": "Cardiopulmonary bypass systems, oxygenators, VNS Therapy neuromodulation devices",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.livanova.com/getContentAsset/71d6c6ac-2042-4731-a8ac-13e7de1723f5/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/Conflict-Minerals-Report-2025.pdf?language=en-US",
+  "status": "Not contacted",
+  "notes": "Phone shown is the current investor-relations / media contact number."
+ },
+ {
+  "id": "fr-biomerieux",
+  "name": "bioMérieux SA",
+  "country": "France",
+  "code": "FR",
+  "city": "Marcy-l'Étoile",
+  "sector": "In Vitro Diagnostics",
+  "type": "Public Manufacturer",
+  "email": "PrivacyOfficer@biomerieux.com",
+  "emailType": "Privacy / DPO",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+33 4 78 87 20 00",
+  "website": "https://www.biomerieux.com",
+  "address": "376 Chemin de l'Orme, 69280 Marcy-l'Étoile, France",
+  "products": "In vitro diagnostics, clinical microbiology, immunoassays (VIDAS), molecular syndromic testing",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.biomerieux.com/us/en/privacy/protection-of-personal-information-and-commitment-to-privacy.html",
+  "status": "Not contacted",
+  "notes": "Email shown is the data-protection contact. A previously listed marketing address was evidenced only on a third-party page and has been removed."
+ },
+ {
+  "id": "fr-essilorluxottica",
+  "name": "EssilorLuxottica SA",
+  "country": "France",
+  "code": "FR",
+  "city": "Charenton-le-Pont",
+  "sector": "Ophthalmology & Vision Care",
+  "type": "Public Corporation",
+  "email": "ir@essilorluxottica.com",
+  "emailType": "Investor Relations",
+  "altEmail": "media@essilorluxottica.com",
+  "altEmailType": "Media / PR",
+  "phone": "+33 1 49 77 42 16",
+  "website": "https://www.essilorluxottica.com",
+  "address": "147 rue de Paris, 94220 Charenton-le-Pont, France",
+  "products": "Ophthalmic lenses, optometry instruments (Essilor Instruments), vision care medical tech",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.essilorluxottica.com/en/investors/",
+  "status": "Not contacted",
+  "notes": "Address shown is the registered office in Charenton-le-Pont; official documents also list a Paris headquarters address (1-5 rue Paul Cézanne, 75008 Paris). Phone shown matches Investor Relations."
+ },
+ {
+  "id": "fr-guerbet",
+  "name": "Guerbet SA",
+  "country": "France",
+  "code": "FR",
+  "city": "Villepinte",
+  "sector": "Imaging & Diagnostics",
+  "type": "Public Manufacturer",
+  "email": "direction.communication@guerbet.com",
+  "emailType": "Corporate Comms",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+33 1 45 91 50 00",
+  "website": "https://www.guerbet.com",
+  "address": "15 Rue des Vanesses, 93420 Villepinte, France",
+  "products": "MRI/CT contrast media, interventional radiology products, injection systems, medical imaging AI",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.guerbet.com/legal-information",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "fr-ipsen",
+  "name": "Ipsen S.A.",
+  "country": "France",
+  "code": "FR",
+  "city": "Paris",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "corporate.communications@ipsen.com",
+  "emailType": "Corporate Comms",
+  "altEmail": "globalmedinfo@ipsen.com",
+  "altEmailType": "Medical Information",
+  "phone": "+33 1 58 33 50 00",
+  "website": "https://www.ipsen.com",
+  "address": "70 Rue Balard, 75015 Paris, France",
+  "products": "Oncology, rare disease, and neuroscience specialty biopharmaceuticals",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.ipsen.com/contact-us/location/",
+  "status": "Not contacted",
+  "notes": "Listed parent company. Ipsen Pharma SAS is a separate group entity at the same address."
+ },
+ {
+  "id": "be-ucb",
+  "name": "UCB S.A.",
+  "country": "Belgium",
+  "code": "BE",
+  "city": "Brussels",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "contactucb@ucb.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+32 2 559 99 99",
+  "website": "https://www.ucb.com",
+  "address": "Allée de la Recherche 60, 1070 Brussels, Belgium",
+  "products": "Neurology and immunology biopharmaceuticals, monoclonal antibodies, epilepsy & autoimmune care",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.ucb.com/legal",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "it-chiesi",
+  "name": "Chiesi Farmaceutici S.p.A.",
+  "country": "Italy",
+  "code": "IT",
+  "city": "Parma",
+  "sector": "Pharma & Biopharma",
+  "type": "Private Corporation",
+  "email": "mediarelations@chiesi.com",
+  "emailType": "Media / PR",
+  "altEmail": "dpoit@chiesi.com",
+  "altEmailType": "DPO / transparency",
+  "phone": "+39 0521 2791",
+  "website": "https://www.chiesi.com",
+  "address": "Via Paradigna 131/A, 43122 Parma, Italy (Headquarters); Head Office: Via Palermo 26/A, 43122 Parma, Italy",
+  "products": "Respiratory inhalers, neonatology, rare diseases, specialty care pharmaceuticals",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.chiesi.com/en/contacts.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "it-recordati",
+  "name": "Recordati Industria Chimica e Farmaceutica S.p.A. (Recordati)",
+  "country": "Italy",
+  "code": "IT",
+  "city": "Milan",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+39 02 48 787",
+  "website": "https://recordati.com",
+  "address": "Via Matteo Civitali 1, 20148 Milan, Italy",
+  "products": "Specialty & primary care medicines, rare diseases, cardiology, urology, oncology",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Unconfirmed",
+  "sourceUrl": "https://recordati.com/privacy-policy/",
+  "status": "Not contacted",
+  "notes": "UNCONFIRMED contact details: previously listed medical-information and DPO emails could not be confirmed on official pages (masked/blank) and have been removed. Check the official website before writing."
+ },
+ {
+  "id": "it-diasorin",
+  "name": "DiaSorin S.p.A.",
+  "country": "Italy",
+  "code": "IT",
+  "city": "Saluggia",
+  "sector": "In Vitro Diagnostics",
+  "type": "Public Manufacturer",
+  "email": "affarisocietari@diasorin.it",
+  "emailType": "Corporate affairs / privacy requests",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "",
+  "website": "https://int.diasorin.com",
+  "address": "Via Crescentino snc, 13040 Saluggia (VC), Italy",
+  "products": "Immunodiagnostics (LIAISON), molecular diagnostics, licensed lab technologies",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://int.diasorin.com/en/diasorin-global-privacy-policy",
+  "status": "Not contacted",
+  "notes": "Phone previously listed could not be confirmed on official sources and has been removed."
+ },
+ {
+  "id": "es-grifols",
+  "name": "Grifols International, S.A.",
+  "country": "Spain",
+  "code": "ES",
+  "city": "Sant Cugat del Vallès",
+  "sector": "Plasma Therapies & Diagnostics",
+  "type": "Public Corporation",
+  "email": "corporatecomms@grifols.com",
+  "emailType": "General",
+  "altEmail": "media@grifols.com",
+  "altEmailType": "Media / PR",
+  "phone": "+34 93 571 22 00",
+  "website": "https://www.grifols.com",
+  "address": "Av. de la Generalitat 152–158, 08174 Sant Cugat del Vallès, Spain",
+  "products": "Plasma-derived therapies, diagnostics, transfusion medicine, hospital products",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.grifols.com/en/contact",
+  "status": "Not contacted",
+  "notes": "Record corrected to the single entity at this address (Grifols International, S.A.), not the listed parent Grifols, S.A. or the Movaco distribution subsidiary."
+ },
+ {
+  "id": "es-almirall",
+  "name": "Almirall, S.A.",
+  "country": "Spain",
+  "code": "ES",
+  "city": "Barcelona",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "",
+  "website": "https://www.almirall.com",
+  "address": "Ronda General Mitre 151, 08022 Barcelona, Spain",
+  "products": "Medical dermatology pharmaceuticals, biologics, topical & systemic skin treatments",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Unconfirmed",
+  "sourceUrl": "https://www.almirall.com/contact",
+  "status": "Not contacted",
+  "notes": "UNCONFIRMED contact details: previously listed contacts were named individuals evidenced only in 2020–2021 press releases and have been removed. Use the current official contact page."
+ },
+ {
+  "id": "at-gbo",
+  "name": "Greiner Bio-One International GmbH",
+  "country": "Austria",
+  "code": "AT",
+  "city": "Kremsmünster",
+  "sector": "Lab & Bioprocessing",
+  "type": "Private Manufacturer",
+  "email": "office@at.gbo.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+43 7583 6791-0",
+  "website": "https://www.gbo.com",
+  "address": "Bad Haller Str. 32, A-4550 Kremsmünster, Austria",
+  "products": "Preanalytics (VACUETTE blood collection), bioscience labware, microplates, IVD consumables",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.gbo.com/en-int/imprint",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "fi-planmeca",
+  "name": "Planmeca Oy",
+  "country": "Finland",
+  "code": "FI",
+  "city": "Helsinki",
+  "sector": "Dental & Oral Care",
+  "type": "Private Manufacturer",
+  "email": "sales@planmeca.com",
+  "emailType": "Sales",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+358 20 7795 500",
+  "website": "https://www.planmeca.com",
+  "address": "Asentajankatu 6 A, 00880 Helsinki, Finland",
+  "products": "Digital dental units, 2D/3D CBCT imaging devices, CAD/CAM scanners, dental software",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.planmeca.com/find-dealers/planmeca-oy/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "hu-richter",
+  "name": "Gedeon Richter Plc.",
+  "country": "Hungary",
+  "code": "HU",
+  "city": "Budapest",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "pr@gedeonrichter.com",
+  "emailType": "Media / PR",
+  "altEmail": "medinfo@richter.hu",
+  "altEmailType": "",
+  "phone": "",
+  "website": "https://www.gedeonrichter.com",
+  "address": "Gyömrői út 19–21, 1103 Budapest, Hungary",
+  "products": "CNS, women's healthcare, cardiovascular pharmaceuticals, biosimilars, APIs",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.gedeonrichter.com/en/contact-us",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "si-krka",
+  "name": "Krka, d. d., Novo mesto",
+  "country": "Slovenia",
+  "code": "SI",
+  "city": "Novo mesto",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Manufacturer",
+  "email": "info@krka.biz",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+386 7 331 21 11",
+  "website": "https://www.krka.biz",
+  "address": "Šmarješka cesta 6, 8501 Novo mesto, Slovenia",
+  "products": "Generic prescription medicines, OTC healthcare products, vertical API manufacturing",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Confirmed",
+  "sourceUrl": "https://www.krka.biz/contact-us/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "pl-polpharma",
+  "name": "Zakłady Farmaceutyczne Polpharma S.A. (Polpharma CMO)",
+  "country": "Poland",
+  "code": "PL",
+  "city": "Starogard Gdański",
+  "sector": "CDMO / Contract Mfg",
+  "type": "Private CDMO",
+  "email": "infocmo@polpharma.com",
+  "emailType": "CMO / B2B",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+48 58 563 16 00",
+  "website": "https://www.cmo.polpharma.com",
+  "address": "ul. Pelplińska 19, 83-200 Starogard Gdański, Poland",
+  "products": "Contract pharmaceutical manufacturing (CMO), industrial-scale APIs, generics, biologics",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.cmo.polpharma.com/contact/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "ie-medtronic",
+  "name": "Medtronic Ireland Ltd",
+  "country": "Ireland",
+  "code": "IE",
+  "city": "Swords",
+  "sector": "Medical Devices",
+  "type": "Subsidiary (diabetes customer service)",
+  "email": "csd.ireland@medtronic.com",
+  "emailType": "Diabetes customer service",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+353 1 5111 499",
+  "website": "https://www.medtronic.com/en-ie",
+  "address": "Unit GA, Swords Business Campus, Balheary Road, Swords, Co. Dublin, Ireland",
+  "products": "Insulin pumps, CGM and sensors — customer service & ordering",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.minimed.com/en-us/international-locations",
+  "status": "Not contacted",
+  "notes": "Local diabetes customer-service entity in Swords, not Medtronic plc headquarters (Dublin). Diabetes business is now MiniMed; check the current official route before writing."
+ },
+ {
+  "id": "pt-bial",
+  "name": "Bial – Portela & C.ª, S.A.",
+  "country": "Portugal",
+  "code": "PT",
+  "city": "Coronado, Trofa",
+  "sector": "Pharma & Biopharma",
+  "type": "Private Manufacturer",
+  "email": "pharmacovigilance@bial.com",
+  "emailType": "Pharmacovigilance / safety",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "",
+  "website": "https://www.bial.com/en",
+  "address": "Av. da Siderurgia Nacional, 4745-455 Coronado, Portugal",
+  "products": "CNS & epilepsy/Parkinson's pharmaceuticals, cardiovascular, allergy immunotherapy R&D",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.bial.com/en/contacts",
+  "status": "Not contacted",
+  "notes": "Email shown is for safety/pharmacovigilance only; general enquiries go through the website form. Official sources differ on the postcode (4745-455 vs 4745-457) — check before posting."
+ },
+ {
+  "id": "de-fraunhofer-item",
+  "name": "Fraunhofer Institute for Toxicology and Experimental Medicine ITEM",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Hannover",
+  "sector": "Industrial R&D & PhD",
+  "type": "Research Institute",
+  "email": "kommunikation@item.fraunhofer.de",
+  "emailType": "General",
+  "altEmail": "datenschutz@item.fraunhofer.de",
+  "altEmailType": "Data protection only",
+  "phone": "+49 511 5350 0",
+  "website": "https://www.item.fraunhofer.de/en.html",
+  "address": "Nikolai-Fuchs-Str. 1, 30625 Hannover, Germany",
+  "products": "Contract research in toxicology, respiratory & lung medicine, drug development, personalized tumor therapy",
+  "industrialPhd": true,
+  "phdStatus": "documented",
+  "phdProgram": "Doctorate with Fraunhofer (institute-based, university-awarded)",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.item.fraunhofer.de/en/data_protection.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-fraunhofer-mevis",
+  "name": "Fraunhofer Institute for Digital Medicine MEVIS",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Bremen",
+  "sector": "Digital Medicine Research",
+  "type": "Research Institute",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "",
+  "website": "https://www.mevis.fraunhofer.de/en.html",
+  "address": "Max-von-Laue-Str. 2, 28359 Bremen, Germany",
+  "products": "Digital medicine software, medical imaging AI, computer-assisted diagnosis & surgical therapy",
+  "industrialPhd": true,
+  "phdStatus": "potential",
+  "phdProgram": "Potential only: doctorate via the Fraunhofer framework / University of Bremen links — no institute programme documented",
+  "verification": "Corrected",
+  "sourceUrl": "http://www.mevis.fraunhofer.de/en/contact.html",
+  "status": "Not contacted",
+  "notes": "No public role inbox is listed; a previously listed named-person address was unconfirmed and has been removed. Use the official contact page."
+ },
+ {
+  "id": "be-imec",
+  "name": "imec (Interuniversitair Micro-Electronica Centrum vzw)",
+  "country": "Belgium",
+  "code": "BE",
+  "city": "Leuven",
+  "sector": "Nanoelectronics & Health R&D",
+  "type": "Research Institute",
+  "email": "info@imec.be",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+32 16 28 12 11",
+  "website": "https://www.imec-int.com/en",
+  "address": "Kapeldreef 75, 3001 Leuven, Belgium (visitor/HQ tower: Remisebosweg 1, 3001 Leuven)",
+  "products": "Biosensors, lab-on-chip, health nanoelectronics, medical wearables, cell/gene bio-chips",
+  "industrialPhd": true,
+  "phdStatus": "potential",
+  "phdProgram": "Potential only: hosted PhD at imec, degree via a partner Belgian university (incl. KU Leuven) — imec does not grant degrees",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.imec-int.com/en/work-at-imec/job-opportunities/phd-at-imec",
+  "status": "Not contacted",
+  "notes": "A named EURAXESS contact person and an unconfirmed alternate address have been removed; phone shown is the main imec number."
+ },
+ {
+  "id": "ch-csem",
+  "name": "CSEM Centre Suisse d'Electronique et de Microtechnique SA",
+  "country": "Switzerland",
+  "code": "CH",
+  "city": "Neuchâtel",
+  "sector": "Industrial R&D & PhD",
+  "type": "Innovation Center",
+  "email": "info@csem.ch",
+  "emailType": "General",
+  "altEmail": "privacy@csem.ch",
+  "altEmailType": "Privacy contact",
+  "phone": "+41 32 720 51 11",
+  "website": "https://www.csem.ch/en/",
+  "address": "Rue Jaquet-Droz 1, 2000 Neuchâtel, Switzerland",
+  "products": "Medical microsystems, optical biosensors, wearable vitals monitoring, digital health R&D",
+  "industrialPhd": true,
+  "phdStatus": "documented",
+  "phdProgram": "Doctoral students hosted/financed at CSEM; degree affiliation with a Swiss university (e.g. ETH Zurich)",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.csem.ch/en/contact/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "no-sintef",
+  "name": "SINTEF",
+  "country": "Norway",
+  "code": "NO",
+  "city": "Trondheim",
+  "sector": "Applied Research",
+  "type": "Research Institute",
+  "email": "info@sintef.no",
+  "emailType": "General",
+  "altEmail": "industri@sintef.no",
+  "altEmailType": "SINTEF Industry",
+  "phone": "+47 40 00 51 00",
+  "website": "https://www.sintef.no/en/",
+  "address": "Strindvegen 4, P.O. Box 4760 Torgarden, NO-7465 Trondheim, Norway",
+  "products": "Applied health tech, medical ultrasound/sensors, biomaterials, hospital logistics & digital health",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.sintef.no/en/sintef-group/contact-and-invoice-information/",
+  "status": "Not contacted",
+  "notes": "Industrial PhD flag removed: approved research organisations are not eligible as Project Owner under Norway’s Industrial PhD (Nærings-ph.d.) scheme. SINTEF employs PhD Fellows in partnership with universities."
+ },
+ {
+  "id": "nl-tno",
+  "name": "TNO (Netherlands Organisation for Applied Scientific Research)",
+  "country": "Netherlands",
+  "code": "NL",
+  "city": "The Hague",
+  "sector": "Applied Research",
+  "type": "Research Institute",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+31 88 866 00 00",
+  "website": "https://www.tno.nl/en/",
+  "address": "Anna van Buerenplein 1, 2595 DA Den Haag, Netherlands",
+  "products": "Biomedical engineering, Holst Centre health patches, drug-device combos, digital health R&D",
+  "industrialPhd": false,
+  "phdStatus": "",
+  "phdProgram": "",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.tno.nl/en/careers/working-at-tno/diversity-equity-inclusion/phd-community/",
+  "status": "Not contacted",
+  "notes": "Industrial PhD flag removed: TNO states there is no pre-established pathway for doing a PhD at TNO; candidates are enrolled at a university and connected to TNO. Previously listed emails were unconfirmed and have been removed."
+ },
+ {
+  "id": "fi-vtt",
+  "name": "VTT Technical Research Centre of Finland Ltd",
+  "country": "Finland",
+  "code": "FI",
+  "city": "Espoo",
+  "sector": "Applied Research",
+  "type": "Research Institute",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+358 20 722 111",
+  "website": "https://www.vttresearch.com/en",
+  "address": "Kivimiehentie 3, 02044 Espoo, Finland (postal: P.O. Box 1000, FI-02044 VTT)",
+  "products": "Diagnostics, MEMS medical sensors, synthetic biology, pharmaceutical process R&D",
+  "industrialPhd": true,
+  "phdStatus": "potential",
+  "phdProgram": "Potential only: VTT PhD programme — doctoral researchers employed at VTT, degree awarded by a Finnish university",
+  "verification": "Unconfirmed",
+  "sourceUrl": "https://www.vttresearch.com/en/news-and-ideas/doctoral-competence-brings-significant-value-companies-vtt-invests-increasing",
+  "status": "Not contacted",
+  "notes": "UNCONFIRMED contact details: a previously listed address was not found on official pages and has been removed."
+ },
+ {
+  "id": "fr-cea-leti",
+  "name": "CEA-Leti",
+  "country": "France",
+  "code": "FR",
+  "city": "Grenoble",
+  "sector": "Micro/Nanotechnology & Health",
+  "type": "Research Institute",
+  "email": "",
+  "emailType": "",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "",
+  "website": "https://www.leti-cea.com",
+  "address": "17 avenue des Martyrs, 38054 Grenoble Cedex 9, France",
+  "products": "Nanomedicine, micro/bio-sensors, medical imaging detectors, implantable microdevices (Clinatec)",
+  "industrialPhd": true,
+  "phdStatus": "potential",
+  "phdProgram": "Potential only: CEA thesis contract (CFR / CTBU / CTCI industry co-funded) — CIFRE/MSCA not documented for CEA-Leti as host",
+  "verification": "Corrected",
+  "sourceUrl": "https://instn.cea.fr/en/theses-and-phds-at-the-cea/preparing-your-thesis-at-the-cea/",
+  "status": "Not contacted",
+  "notes": "A named-person contact from a 2015 project page has been removed; use current official CEA-Leti / CEA thesis pages."
+ },
+ {
+  "id": "de-merck-kgaa",
+  "name": "Merck KGaA",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Darmstadt",
+  "sector": "Life Science, Healthcare & Electronics",
+  "type": "Public Corporation",
+  "email": "service@merckgroup.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 6151 72 0",
+  "website": "https://www.merckgroup.com",
+  "address": "Frankfurter Strasse 250, 64293 Darmstadt, Germany",
+  "products": "Life Science tools & bioprocessing, Healthcare (oncology, neurology, fertility), Electronics materials",
+  "industrialPhd": true,
+  "phdStatus": "potential",
+  "phdProgram": "Potential only: Innovation Cup for PhD students; thesis placements — no documented industrial-doctorate programme",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.merckgroup.com/en/legal-disclaimer.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-bayer",
+  "name": "Bayer AG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Leverkusen",
+  "sector": "Pharmaceuticals, Consumer Health & Crop Science",
+  "type": "Public Corporation",
+  "email": "info@bayer.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 214 30 1",
+  "website": "https://www.bayer.com",
+  "address": "Kaiser-Wilhelm-Allee 1, 51373 Leverkusen, Germany",
+  "products": "Prescription pharmaceuticals, cell & gene therapy, radiology, consumer health, crop science",
+  "industrialPhd": true,
+  "phdStatus": "documented",
+  "phdProgram": "MSCA doctoral-network associated partner (CORDIS-documented)",
+  "verification": "Corrected",
+  "sourceUrl": "https://hello.bayer.com/en/legals/imprint",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-brainlab",
+  "name": "Brainlab SE",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Munich",
+  "sector": "Digital Surgery & Radiosurgery",
+  "type": "Private Manufacturer",
+  "email": "contact@brainlab.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 89 99 15 68 0",
+  "website": "https://www.brainlab.com",
+  "address": "Olof-Palme-Straße 9, 81829 Munich, Germany",
+  "products": "Surgical navigation software, robotic guidance, radiosurgery & AI imaging",
+  "industrialPhd": true,
+  "phdStatus": "potential",
+  "phdProgram": "Potential only: TUM Venture Labs Platinum Partner (start-up support) — no PhD programme documented",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.brainlab.com/corporate-information/",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-miltenyi",
+  "name": "Miltenyi Biotec B.V. & Co. KG",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Bergisch Gladbach",
+  "sector": "Cell Therapy & Life-Science Tools",
+  "type": "Private Manufacturer",
+  "email": "macs@miltenyibiotec.de",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+49 2204 8306 0",
+  "website": "https://www.miltenyibiotec.com",
+  "address": "Friedrich-Ebert-Straße 68, 51429 Bergisch Gladbach, Germany",
+  "products": "MACS cell separation, flow cytometry, CAR-T & cell therapy manufacturing instruments",
+  "industrialPhd": true,
+  "phdStatus": "documented",
+  "phdProgram": "MSCA doctoral-network partner/beneficiary (CORDIS-documented)",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.miltenyibiotec.com/KR-en/impressum.html",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "de-evotec",
+  "name": "Evotec SE",
+  "country": "Germany",
+  "code": "DE",
+  "city": "Hamburg",
+  "sector": "Drug Discovery & Development",
+  "type": "Public R&D Corp",
+  "email": "info@evotec.com",
+  "emailType": "General",
+  "altEmail": "talent@evotec.com",
+  "altEmailType": "Careers / HR",
+  "phone": "+49 40 560 81 0",
+  "website": "https://www.evotec.com",
+  "address": "Essener Bogen 7, 22419 Hamburg, Germany",
+  "products": "Integrated drug discovery R&D, biologics manufacturing, academic–industry translation",
+  "industrialPhd": true,
+  "phdStatus": "documented",
+  "phdProgram": "MSCA doctoral-network associated partner (CORDIS-documented)",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.evotec.com/de/imprint",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "gb-oxford-nanopore",
+  "name": "Oxford Nanopore Technologies plc",
+  "country": "United Kingdom",
+  "code": "GB",
+  "city": "Oxford",
+  "sector": "Genomics & Sequencing",
+  "type": "Public Manufacturer",
+  "email": "support@nanoporetech.com",
+  "emailType": "Customer Service",
+  "altEmail": "technicalsupport@nanoporetech.com",
+  "altEmailType": "Technical support",
+  "phone": "+44 845 034 7900",
+  "website": "https://www.nanoporetech.com",
+  "address": "Gosling Building, Edmund Halley Road, Oxford Science Park, Oxford OX4 4DQ, United Kingdom",
+  "products": "Nanopore DNA/RNA sequencing devices (MinION, GridION, PromethION), genomics R&D",
+  "industrialPhd": true,
+  "phdStatus": "documented",
+  "phdProgram": "UK CASE/iCASE studentship partner (via universities / UKRI)",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.nanoporetech.com/about/contact",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "dk-lundbeck",
+  "name": "H. Lundbeck A/S",
+  "country": "Denmark",
+  "code": "DK",
+  "city": "Valby",
+  "sector": "Pharma & Biopharma",
+  "type": "Public Corporation",
+  "email": "info@lundbeck.com",
+  "emailType": "General",
+  "altEmail": "institute@lundbeck.com",
+  "altEmailType": "Lundbeck Institute",
+  "phone": "+45 3630 1311",
+  "website": "https://www.lundbeck.com",
+  "address": "Ottiliavej 9, 2500 Valby (Copenhagen), Denmark",
+  "products": "Neuroscience & brain disease pharmaceuticals, CNS R&D, Lundbeck Institute education",
+  "industrialPhd": true,
+  "phdStatus": "documented",
+  "phdProgram": "Industrial PhD at Lundbeck (Brain Battle, fully funded, with a Danish university)",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.lundbeck.com/global/contact",
+  "status": "Not contacted",
+  "notes": ""
+ },
+ {
+  "id": "dk-genmab",
+  "name": "Genmab A/S",
+  "country": "Denmark",
+  "code": "DK",
+  "city": "Valby",
+  "sector": "Biotech — Antibody Therapeutics",
+  "type": "Public Corporation",
+  "email": "info@genmab.com",
+  "emailType": "General",
+  "altEmail": "",
+  "altEmailType": "",
+  "phone": "+45 7020 2728",
+  "website": "https://www.genmab.com",
+  "address": "Carl Jacobsens Vej 30, 2500 Valby (Copenhagen), Denmark",
+  "products": "Antibody therapeutics for cancer & serious diseases, translational immunology R&D",
+  "industrialPhd": true,
+  "phdStatus": "potential",
+  "phdProgram": "Potential only: Denmark ErhvervsPhD scheme (Innovation Fund Denmark) — no Genmab programme documented",
+  "verification": "Corrected",
+  "sourceUrl": "https://www.genmab.com/contact",
+  "status": "Not contacted",
+  "notes": ""
+ }
+];
+
+let companies = DEFAULT_COMPANIES.map(c => ({...c}));
+let view = "table";
+let sortKey = "name", sortDir = 1;
+
+const $ = id => document.getElementById(id);
+const EMAIL_RE = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+function esc(v){
+  return String(v == null ? "" : v).replace(/[&<>"']/g, ch =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function safeUrl(v){
+  if(!v) return "";
+  try{
+    const u = new URL(String(v).trim());
+    return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+  }catch(e){ return ""; }
+}
+function validEmail(v){
+  const s = String(v || "").trim();
+  return s.length <= 160 && !/[\r\n]/.test(s) && EMAIL_RE.test(s);
+}
+/* Single-recipient mailto only, with encoded subject/body — no header injection. */
+function mailtoHref(c){
+  if(!validEmail(c.email)) return "";
+  const subject = encodeURIComponent("Enquiry — " + c.name);
+  const body = encodeURIComponent("Hello " + c.name + " team,\n\n");
+  return "mailto:" + encodeURIComponent(c.email.trim()) + "?subject=" + subject + "&body=" + body;
+}
+let toastTimer;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+async function copyText(text, okMsg){
+  try{ await navigator.clipboard.writeText(text); toast(okMsg); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast(okMsg); }
+    catch(err){ toast("Copy failed — select the address manually."); }
+    ta.remove();
+  }
+}
+
+function uniqueSorted(key){
+  return [...new Set(companies.map(c => c[key]).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+}
+function fillSelect(id, values, allLabel){
+  const sel = $(id), current = sel.value;
+  sel.innerHTML = '<option value="">' + esc(allLabel) + "</option>" +
+    values.map(v => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("");
+  if(values.includes(current)) sel.value = current;
+}
+function refreshFilterOptions(){
+  fillSelect("f-country", uniqueSorted("country"), "All countries");
+  fillSelect("f-sector", uniqueSorted("sector"), "All sectors");
+  fillSelect("f-emailtype", uniqueSorted("emailType"), "All inbox types");
+}
+function updateStats(){
+  $("stat-total").textContent = companies.length;
+  $("stat-countries").textContent = new Set(companies.map(c => c.country)).size;
+  $("stat-phd").textContent = companies.filter(c => c.industrialPhd).length;
+  $("stat-sectors").textContent = new Set(companies.map(c => c.sector)).size;
+}
+
+function getFiltered(){
+  const q = $("search").value.trim().toLowerCase();
+  const country = $("f-country").value, sector = $("f-sector").value,
+        emailType = $("f-emailtype").value, phdOnly = $("f-phd").checked;
+  const list = companies.filter(c => {
+    if(country && c.country !== country) return false;
+    if(sector && c.sector !== sector) return false;
+    if(emailType && c.emailType !== emailType) return false;
+    if(phdOnly && !c.industrialPhd) return false;
+    if(q){
+      const hay = [c.name,c.country,c.city,c.sector,c.type,c.email,c.emailType,c.altEmail,c.products,c.phdProgram,c.phdStatus,c.verification,c.notes]
+        .join(" ").toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  list.sort((a,b) => String(a[sortKey] || "").localeCompare(String(b[sortKey] || "")) * sortDir);
+  return list;
+}
+
+function emailCell(c){
+  if(validEmail(c.email)){
+    return '<span class="mono">' + esc(c.email) + '</span>' +
+      (c.emailType ? '<div class="co-sub">' + esc(c.emailType) + "</div>" : "");
+  }
+  const site = safeUrl(c.website);
+  return '<span class="co-sub">' + (c.verification === "Unconfirmed"
+      ? "Contact unconfirmed — check the official website"
+      : "No public role inbox listed") +
+    (site ? ' — <a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer">use website contact</a>' : "") + "</span>";
+}
+function phdChip(c){
+  if(!c.industrialPhd) return "";
+  if(c.phdStatus === "documented") return '<span class="chip phd">Industrial PhD · documented</span>';
+  if(c.phdStatus === "potential") return '<span class="chip phd-potential">Industrial PhD · potential</span>';
+  return '<span class="chip phd">Industrial PhD</span>';
+}
+function verificationChip(c){
+  return c.verification === "Unconfirmed" ? ' <span class="chip warn">Unconfirmed</span>' : "";
+}
+function phdCell(c){
+  return c.industrialPhd
+    ? phdChip(c) +
+      (c.phdProgram ? '<div class="co-sub">' + esc(c.phdProgram) + "</div>" : "")
+    : '<span class="co-sub">—</span>';
+}
+function actionButtons(c){
+  const mail = mailtoHref(c);
+  return '<div class="row-actions">' +
+    '<button type="button" class="icon-btn" data-detail="' + esc(c.id) + '">Details</button>' +
+    (validEmail(c.email)
+      ? '<button type="button" class="icon-btn" data-copy="' + esc(c.email) + '" aria-label="Copy email for ' + esc(c.name) + '">Copy</button>' +
+        '<a class="icon-btn" href="' + esc(mail) + '">Email</a>'
+      : "") +
+    "</div>";
+}
+
+function render(){
+  const list = getFiltered();
+  $("results-count").innerHTML = "Showing <strong>" + list.length + "</strong> of " + companies.length + " organisations";
+  updateFiltersSummary();
+  $("empty").hidden = list.length > 0;
+  $("table-view").hidden = view !== "table" || list.length === 0;
+  $("cards-view").hidden = view !== "cards" || list.length === 0;
+
+  $("tbody").innerHTML = list.map(c =>
+    "<tr><td><div class=\"co-name\">" + esc(c.name) + "</div>" +
+      '<div class="co-sub">' + esc([c.city, c.type].filter(Boolean).join(" · ")) + "</div>" +
+      (c.sourceUrl ? ' <span class="chip src">Public source listed</span>' : "") + verificationChip(c) + "</td>" +
+    "<td>" + esc(c.country) + (c.code ? ' <span class="co-sub">(' + esc(c.code) + ")</span>" : "") + "</td>" +
+    "<td>" + esc(c.sector) + "</td>" +
+    "<td>" + emailCell(c) + "</td>" +
+    "<td>" + phdCell(c) + "</td>" +
+    "<td>" + actionButtons(c) + "</td></tr>"
+  ).join("");
+
+  $("cards-view").innerHTML = list.map(c =>
+    '<article class="card"><h3>' + esc(c.name) + "</h3>" +
+    '<div class="meta">' + esc([c.city, c.country].filter(Boolean).join(", ")) + " · " + esc(c.sector) + "</div>" +
+    '<div class="chips">' +
+      phdChip(c) + verificationChip(c) +
+      (c.emailType ? '<span class="chip">' + esc(c.emailType) + "</span>" : "") +
+      (c.sourceUrl ? '<span class="chip src">Public source listed</span>' : "") +
+    "</div>" +
+    (c.products ? '<p class="focus">' + esc(c.products) + "</p>" : "") +
+    "<div>" + emailCell(c) + "</div>" +
+    '<div class="foot">' + actionButtons(c) + "</div></article>"
+  ).join("");
+
+  renderCharts();
+}
+function barList(el, counts, filterId){
+  const entries = Object.entries(counts).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const max = Math.max(...entries.map(e => e[1]), 1);
+  el.innerHTML = entries.map(([label,n]) =>
+    '<button type="button" class="bar-row" data-filter="' + esc(filterId) + '" data-value="' + esc(label) + '">' +
+    "<span>" + esc(label) + '</span><span class="bar-track"><span class="bar-fill" style="display:block;width:' +
+    Math.round(n / max * 100) + '%"></span></span><span class="n">' + n + "</span></button>"
+  ).join("");
+}
+function countBy(key){
+  const m = {};
+  companies.forEach(c => { if(c[key]) m[c[key]] = (m[c[key]] || 0) + 1; });
+  return m;
+}
+function renderCharts(){
+  barList($("chart-countries"), countBy("country"), "f-country");
+  barList($("chart-sectors"), countBy("sector"), "f-sector");
+}
+
+function openDetail(id){
+  const c = companies.find(x => x.id === id);
+  if(!c) return;
+  const site = safeUrl(c.website), source = safeUrl(c.sourceUrl), mail = mailtoHref(c);
+  const rows = [
+    ["Location", [c.city, c.country].filter(Boolean).join(", ")],
+    ["Sector", c.sector], ["Type", c.type],
+    ["Focus", c.products], ["Address", c.address], ["Phone", c.phone],
+    ["Industrial PhD", c.industrialPhd
+        ? ((c.phdStatus === "documented" ? "Documented" : c.phdStatus === "potential" ? "Potential only" : "Yes") +
+           (c.phdProgram ? " — " + c.phdProgram : ""))
+        : "Not flagged"],
+    ["Verification", c.verification
+        ? c.verification + " · last checked 2026-12-23" : "Not checked"],
+    ["Notes", c.notes],
+    ["Status", c.status || "Not contacted"]
+  ].filter(([,v]) => v);
+  $("detail-content").innerHTML =
+    '<div class="dialog-head"><div><h2 id="detail-title">' + esc(c.name) + "</h2>" +
+    '<div class="co-sub">' + esc([c.city, c.country].filter(Boolean).join(", ")) + "</div></div>" +
+    '<button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>' +
+    '<dl class="dl">' +
+    rows.map(([k,v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("") +
+    "<dt>Public email</dt><dd>" + (validEmail(c.email)
+        ? '<span class="mono">' + esc(c.email) + "</span>" + (c.emailType ? ' <span class="chip">' + esc(c.emailType) + "</span>" : "")
+        : (c.verification === "Unconfirmed"
+            ? "Contact unconfirmed — check the official website before writing."
+            : "No public role inbox listed — use the website contact route.")) + "</dd>" +
+    (validEmail(c.altEmail)
+        ? "<dt>Alternate email</dt><dd>" + '<span class="mono">' + esc(c.altEmail) + "</span>" +
+          (c.altEmailType ? ' <span class="chip">' + esc(c.altEmailType) + "</span>" : "") + "</dd>"
+        : "") +
+    (site ? '<dt>Website</dt><dd><a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer">' + esc(site) + "</a></dd>" : "") +
+    (source ? '<dt>Public source</dt><dd><a href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">Official source page for these details</a></dd>' : "") +
+    "</dl>" +
+    '<div class="actions-row">' +
+    (validEmail(c.email) ? '<button type="button" class="btn" data-copy="' + esc(c.email) + '">Copy email</button>' +
+      '<a class="btn primary" href="' + esc(mail) + '">Write one-to-one email</a>' : "") +
+    "</div>";
+  $("detail-dialog").showModal();
+}
+
+/* ---------- CSV export (formula-injection safe) ---------- */
+function csvCell(v){
+  let s = String(v == null ? "" : v);
+  if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;   // neutralise spreadsheet formulas
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+const CSV_COLS = ["name","country","city","sector","type","email","emailType","altEmail","altEmailType","phone","website","address","products","industrialPhd","phdStatus","phdProgram","verification","sourceUrl","status","notes"];
+function toCsv(list){
+  return [CSV_COLS.join(",")]
+    .concat(list.map(c => CSV_COLS.map(k => csvCell(k === "industrialPhd" ? (c[k] ? "Yes" : "No") : c[k])).join(",")))
+    .join("\r\n");
+}
+function download(filename, text, type){
+  const url = URL.createObjectURL(new Blob([text], {type: type || "text/plain;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- Import with validation ---------- */
+function parseCsv(text){
+  const rows = []; let row = [], cell = "", inQuotes = false;
+  for(let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if(inQuotes){
+      if(ch === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else inQuotes = false; }
+      else cell += ch;
+    } else if(ch === '"') inQuotes = true;
+    else if(ch === ","){ row.push(cell); cell = ""; }
+    else if(ch === "\n" || ch === "\r"){
+      if(ch === "\r" && text[i+1] === "\n") i++;
+      row.push(cell); cell = "";
+      if(row.some(v => v.trim() !== "")) rows.push(row);
+      row = [];
+    } else cell += ch;
+  }
+  row.push(cell);
+  if(row.some(v => v.trim() !== "")) rows.push(row);
+  if(rows.length < 2) return [];
+  const headers = rows[0].map(h => h.trim());
+  return rows.slice(1).map(r => {
+    const obj = {};
+    headers.forEach((h, i) => { obj[h] = (r[i] || "").trim(); });
+    return obj;
+  });
+}
+function cleanField(v, max){
+  return String(v == null ? "" : v).replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, max || 300);
+}
+function normalizeRecord(raw){
+  const name = cleanField(raw.name, 160), country = cleanField(raw.country, 80);
+  if(!name || !country) return {error: "missing name or country"};
+  const email = cleanField(raw.email, 160);
+  if(email && !validEmail(email)) return {error: "invalid email for " + name};
+  const website = cleanField(raw.website, 300), sourceUrl = cleanField(raw.sourceUrl || raw.source, 300);
+  if(website && !safeUrl(website)) return {error: "invalid website URL for " + name};
+  if(sourceUrl && !safeUrl(sourceUrl)) return {error: "invalid source URL for " + name};
+  const phdRaw = raw.industrialPhd;
+  return {record: {
+    id: "imp-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.random().toString(36).slice(2,7),
+    name, country,
+    code: cleanField(raw.code, 4), city: cleanField(raw.city, 80),
+    sector: cleanField(raw.sector, 80) || "Unspecified", type: cleanField(raw.type, 80),
+    email, emailType: cleanField(raw.emailType, 60) || (email ? "General" : ""),
+    phone: cleanField(raw.phone, 40), website: safeUrl(website), address: cleanField(raw.address, 240),
+    products: cleanField(raw.products, 400),
+    altEmail: validEmail(cleanField(raw.altEmail, 160)) ? cleanField(raw.altEmail, 160) : "",
+    altEmailType: cleanField(raw.altEmailType, 60),
+    industrialPhd: phdRaw === true || /^(yes|true|1)$/i.test(String(phdRaw || "")),
+    phdStatus: /^(documented|potential)$/.test(cleanField(raw.phdStatus, 20)) ? cleanField(raw.phdStatus, 20) : "",
+    phdProgram: cleanField(raw.phdProgram, 300), sourceUrl: safeUrl(sourceUrl),
+    verification: cleanField(raw.verification, 40) || "Not checked",
+    status: "Not contacted", notes: cleanField(raw.notes, 600)
+  }};
+}
+function importFromText(text){
+  const fb = $("import-feedback");
+  fb.className = "feedback";
+  if(!text || !text.trim()){ fb.textContent = "Choose a file or paste CSV / JSON first."; fb.classList.add("err"); return; }
+  if(text.length > 1024 * 1024){ fb.textContent = "Import is larger than 1 MB — split it into smaller files."; fb.classList.add("err"); return; }
+  let records;
+  try{
+    const trimmed = text.trim();
+    records = (trimmed.startsWith("[") || trimmed.startsWith("{")) ? JSON.parse(trimmed) : parseCsv(trimmed);
+    if(!Array.isArray(records)) records = [records];
+  }catch(e){
+    fb.textContent = "Could not parse that as CSV or JSON. Check the format and try again.";
+    fb.classList.add("err"); return;
+  }
+  if(records.length > 500){ fb.textContent = "Import has " + records.length + " rows; the limit is 500 per import."; fb.classList.add("err"); return; }
+  const seen = new Set(companies.map(c => c.name.toLowerCase()));
+  const seenEmails = new Set(companies.map(c => (c.email || "").toLowerCase()).filter(Boolean));
+  let added = 0, skipped = 0; const reasons = [];
+  records.forEach(raw => {
+    if(!raw || typeof raw !== "object"){ skipped++; return; }
+    const {record, error} = normalizeRecord(raw);
+    if(error){ skipped++; if(reasons.length < 3) reasons.push(error); return; }
+    if(seen.has(record.name.toLowerCase()) || (record.email && seenEmails.has(record.email.toLowerCase()))){
+      skipped++; return;
+    }
+    seen.add(record.name.toLowerCase());
+    if(record.email) seenEmails.add(record.email.toLowerCase());
+    companies.push(record); added++;
+  });
+  refreshFilterOptions(); updateStats(); render();
+  fb.textContent = "Imported " + added + " record" + (added === 1 ? "" : "s") +
+    (skipped ? "; skipped " + skipped + " (duplicates or invalid" + (reasons.length ? ": " + reasons.join("; ") : "") + ")." : ".");
+  fb.classList.add(added ? "ok" : "err");
+  if(added) toast("Imported " + added + " organisations");
+}
+
+/* ---------- Search & filters dropdown panel ----------
+   Everything from Search through Industrial PhD lives in one collapsible
+   panel, closed by default, so it never stands over the company names.
+   The toggle bar stays visible and shows how many filters are active. */
+function setFiltersOpen(open){
+  $("filters-panel").hidden = !open;
+  $("btn-filters-toggle").setAttribute("aria-expanded", String(open));
+  if(!open) closeSuggestions();
+}
+function updateFiltersSummary(){
+  const active = [
+    $("search").value.trim(), $("f-country").value, $("f-sector").value,
+    $("f-emailtype").value, $("f-phd").checked
+  ].filter(Boolean).length;
+  const badge = $("filters-active");
+  badge.hidden = active === 0;
+  badge.textContent = active ? active + " active" : "";
+}
+$("btn-filters-toggle").addEventListener("click", () => {
+  setFiltersOpen($("filters-panel").hidden);
+});
+$("btn-show-results").addEventListener("click", () => {
+  setFiltersOpen(false);
+  document.querySelector(".results-line")
+    .scrollIntoView({behavior: "smooth", block: "start"});
+});
+$("filters-panel").addEventListener("keydown", e => {
+  /* Escape closes the panel, unless it just closed the suggestions list. */
+  if(e.key === "Escape" && !e.defaultPrevented){
+    setFiltersOpen(false);
+    $("btn-filters-toggle").focus();
+  }
+});
+
+/* ---------- Search suggestions dropdown ----------
+   A custom combobox list (no native datalist / browser-history list):
+   it opens while typing and closes immediately when a company is
+   selected, on Enter, on Escape, on Tab, or on any click outside —
+   so it never stays standing over the company results. */
+const searchInput = $("search"), suggestionsBox = $("search-suggestions");
+let suggestionItems = [], activeSuggestion = -1;
+
+function closeSuggestions(){
+  suggestionsBox.hidden = true;
+  suggestionsBox.innerHTML = "";
+  suggestionItems = [];
+  activeSuggestion = -1;
+  searchInput.setAttribute("aria-expanded", "false");
+  searchInput.removeAttribute("aria-activedescendant");
+}
+function highlightMatch(name, q){
+  const i = name.toLowerCase().indexOf(q);
+  if(i < 0) return esc(name);
+  return esc(name.slice(0, i)) + "<mark>" + esc(name.slice(i, i + q.length)) + "</mark>" +
+    esc(name.slice(i + q.length));
+}
+function setActiveSuggestion(index){
+  activeSuggestion = index;
+  suggestionsBox.querySelectorAll(".suggestion").forEach((el, i) => {
+    el.classList.toggle("active", i === index);
+    el.setAttribute("aria-selected", String(i === index));
+    if(i === index){
+      searchInput.setAttribute("aria-activedescendant", el.id);
+      el.scrollIntoView({block: "nearest"});
+    }
+  });
+  if(index < 0) searchInput.removeAttribute("aria-activedescendant");
+}
+function openSuggestions(){
+  const q = searchInput.value.trim().toLowerCase();
+  if(!q){ closeSuggestions(); return; }
+  const ranked = companies
+    .map(c => {
+      const name = c.name.toLowerCase();
+      const other = [c.city, c.country, c.sector, c.type, c.email, c.products]
+        .join(" ").toLowerCase();
+      const rank = name.startsWith(q) ? 0 : name.includes(q) ? 1 : other.includes(q) ? 2 : -1;
+      return {c, rank};
+    })
+    .filter(x => x.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.c.name.localeCompare(b.c.name))
+    .slice(0, 8);
+  suggestionItems = ranked.map(x => x.c);
+  activeSuggestion = -1;
+  searchInput.removeAttribute("aria-activedescendant");
+  suggestionsBox.innerHTML = suggestionItems.length
+    ? suggestionItems.map((c, i) =>
+        '<li class="suggestion" role="option" id="suggestion-' + i + '" aria-selected="false" data-index="' + i + '">' +
+        '<span class="s-name">' + highlightMatch(c.name, q) + "</span>" +
+        '<span class="s-meta">' + esc([c.city, c.country].filter(Boolean).join(", ") +
+          (c.sector ? " · " + c.sector : "")) + "</span></li>"
+      ).join("")
+    : '<li class="s-empty">No matching organisations</li>';
+  suggestionsBox.hidden = false;
+  searchInput.setAttribute("aria-expanded", "true");
+}
+function selectSuggestion(company){
+  if(!company) return;
+  searchInput.value = company.name;
+  closeSuggestions();
+  render();
+  setFiltersOpen(false);   /* reveal the chosen company straight away */
+  searchInput.blur();
+}
+searchInput.addEventListener("input", () => { render(); openSuggestions(); });
+searchInput.addEventListener("focus", () => { if(searchInput.value.trim()) openSuggestions(); });
+searchInput.addEventListener("keydown", e => {
+  const open = !suggestionsBox.hidden;
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+    if(!open){ openSuggestions(); return; }
+    if(!suggestionItems.length) return;
+    e.preventDefault();
+    const step = e.key === "ArrowDown" ? 1 : -1;
+    const next = activeSuggestion < 0
+      ? (step > 0 ? 0 : suggestionItems.length - 1)
+      : (activeSuggestion + step + suggestionItems.length) % suggestionItems.length;
+    setActiveSuggestion(next);
+  } else if(e.key === "Enter"){
+    e.preventDefault();
+    if(open && activeSuggestion >= 0) selectSuggestion(suggestionItems[activeSuggestion]);
+    else { closeSuggestions(); render(); setFiltersOpen(false); searchInput.blur(); }
+  } else if(e.key === "Escape"){
+    if(open){ e.preventDefault(); closeSuggestions(); }
+  } else if(e.key === "Tab"){
+    closeSuggestions();
+  }
+});
+/* mousedown (not click) so the choice lands before focus leaves the box. */
+suggestionsBox.addEventListener("mousedown", e => {
+  const item = e.target.closest(".suggestion");
+  if(!item) return;
+  e.preventDefault();
+  selectSuggestion(suggestionItems[Number(item.getAttribute("data-index"))]);
+});
+suggestionsBox.addEventListener("mousemove", e => {
+  const item = e.target.closest(".suggestion");
+  if(item) setActiveSuggestion(Number(item.getAttribute("data-index")));
+});
+document.addEventListener("pointerdown", e => {
+  if(!suggestionsBox.hidden && !e.target.closest(".search-box")) closeSuggestions();
+});
+searchInput.addEventListener("blur", () => {
+  /* Deferred so a suggestion mousedown can select first; the outside
+     pointerdown above already closes it for ordinary clicks. */
+  setTimeout(() => {
+    if(document.activeElement !== searchInput) closeSuggestions();
+  }, 0);
+});
+
+/* ---------- Events ---------- */
+["f-country","f-sector","f-emailtype"].forEach(id => {
+  $(id).addEventListener("input", render);
+  $(id).addEventListener("change", render);
+});
+$("f-phd").addEventListener("change", render);   // Industrial PhD filter responds on its own
+function resetFilters(){
+  closeSuggestions();
+  $("search").value = ""; $("f-country").value = ""; $("f-sector").value = "";
+  $("f-emailtype").value = ""; $("f-phd").checked = false; render();
+}
+$("btn-reset").addEventListener("click", resetFilters);
+$("btn-empty-reset").addEventListener("click", resetFilters);
+function setView(v){
+  view = v;
+  $("view-table-btn").setAttribute("aria-pressed", String(v === "table"));
+  $("view-cards-btn").setAttribute("aria-pressed", String(v === "cards"));
+  render();
+}
+$("view-table-btn").addEventListener("click", () => setView("table"));
+$("view-cards-btn").addEventListener("click", () => setView("cards"));
+document.querySelectorAll("[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-sort");
+    if(sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = 1; }
+    render();
+  });
+});
+document.addEventListener("click", e => {
+  const detail = e.target.closest("[data-detail]");
+  if(detail){ openDetail(detail.getAttribute("data-detail")); return; }
+  const copy = e.target.closest("[data-copy]");
+  if(copy){ copyText(copy.getAttribute("data-copy"), "Email copied"); return; }
+  const bar = e.target.closest("[data-filter]");
+  if(bar){
+    $(bar.getAttribute("data-filter")).value = bar.getAttribute("data-value");
+    render();
+    setFiltersOpen(true);
+    document.querySelector(".controls").scrollIntoView({behavior: "smooth", block: "start"});
+    return;
+  }
+  const close = e.target.closest("[data-close]");
+  if(close){ const d = close.closest("dialog"); if(d) d.close(); }
+});
+document.querySelectorAll("dialog").forEach(d => {
+  d.addEventListener("click", e => { if(e.target === d) d.close(); });
+});
+$("btn-export").addEventListener("click", () => {
+  const list = getFiltered();
+  download("euromed-directory.csv", toCsv(list), "text/csv;charset=utf-8");
+  toast("Exported " + list.length + " organisations as CSV");
+});
+$("btn-template").addEventListener("click", () => {
+  download("euromed-template.csv",
+    CSV_COLS.join(",") + "\r\n" + csvCell("Example MedTech GmbH") + ",Germany,Munich," +
+    csvCell("Industrial R&D") + ",Manufacturer,info@example.de,General,,,https://example.de,,\"Biosensors\",Yes,potential,Doctoral route (state documented or potential),Not checked,https://example.de/imprint,Not contacted,\r\n",
+    "text/csv;charset=utf-8");
+});
+$("btn-backup").addEventListener("click", () => {
+  download("euromed-directory-backup.json", JSON.stringify(companies, null, 2), "application/json");
+  toast("Backup JSON downloaded");
+});
+$("btn-reset-data").addEventListener("click", () => {
+  companies = DEFAULT_COMPANIES.map(c => ({...c}));
+  refreshFilterOptions(); updateStats(); resetFilters();
+  $("import-feedback").textContent = "Restored the original 67 organisations.";
+  $("import-feedback").className = "feedback ok";
+});
+$("btn-import").addEventListener("click", () => importFromText($("import-paste").value));
+$("import-file").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  if(file.size > 1024 * 1024){
+    $("import-feedback").textContent = "That file is larger than 1 MB.";
+    $("import-feedback").className = "feedback err"; return;
+  }
+  file.text().then(text => { $("import-paste").value = text; importFromText(text); })
+    .catch(() => { $("import-feedback").textContent = "Could not read that file."; $("import-feedback").className = "feedback err"; });
+});
+$("btn-add").addEventListener("click", () => { $("add-feedback").textContent = ""; $("add-dialog").showModal(); });
+$("add-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const {record, error} = normalizeRecord({
+    name: $("a-name").value, country: $("a-country").value, city: $("a-city").value,
+    sector: $("a-sector").value, email: $("a-email").value, website: $("a-website").value,
+    sourceUrl: $("a-source").value, products: $("a-products").value,
+    industrialPhd: $("a-phd").checked
+  });
+  if(error){ $("add-feedback").textContent = "Please fix: " + error + "."; return; }
+  if(companies.some(c => c.name.toLowerCase() === record.name.toLowerCase())){
+    $("add-feedback").textContent = "An organisation with that name is already in the directory."; return;
+  }
+  companies.push(record);
+  refreshFilterOptions(); updateStats(); render();
+  $("add-dialog").close(); e.target.reset();
+  toast("Added " + record.name);
+});
+
+refreshFilterOptions();
+updateStats();
+render();
+</script>
+</body>
+</html>

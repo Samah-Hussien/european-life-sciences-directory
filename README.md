@@ -154,3 +154,8 @@ GitHub: [@Samah-Hussien](https://github.com/Samah-Hussien)
 ---
 
 **Independent research. Structured information. Better exploration.**
+
+## Related Projects
+
+- [European PhD Opportunities Explorer](https://github.com/Samah-Hussien/european-phd-opportunities-explorer)
+
